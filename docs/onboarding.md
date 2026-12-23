@@ -133,6 +133,7 @@ Four ideas explain almost everything in `tests/`:
 | Rule | Why |
 |---|---|
 | Tests are read-only, 2 workers, no load loops | We test the real production site |
+| Umami analytics stays blocked in every automated run | Otherwise test runs look like visitors in the site's statistics |
 | Never edit `test-data/*.json` to make a test pass | It is the expected truth, owned by the site owner. If it disagrees with the site, decide which one is wrong (or ask the owner) |
 | Never update visual baselines without looking at every changed image | A baseline updated blindly hides exactly the bug the test should catch |
 | Never commit `.env` files or local paths (`/Users/…`, `~/…`) | Secrets, and paths that mean nothing on another machine |

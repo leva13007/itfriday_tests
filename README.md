@@ -99,7 +99,7 @@ Page weight of every page (`TC-PERF-002`, part of `npm test`) bridges the two: i
 
 The full HTML reports are not committed: each run produces several MB. `lighthouse/baseline-*.json` (medians) and the summary table are what stays in git.
 
-Tests run against the **live site**, so they are read-only and use 2 workers to keep the load low. Every test title starts with its check or test case ID (`S-07`, `TC-NAV-003`). A known open bug is marked with `test.fail()` and the bug ID, so the run stays green until the bug is fixed and then flags the test for cleanup.
+Tests run against the **live site**, so they are read-only and use 2 workers to keep the load low. The site's Umami analytics is blocked in Playwright and Lighthouse runs, so they don't count as visits. Every test title starts with its check or test case ID (`S-07`, `TC-NAV-003`). A known open bug is marked with `test.fail()` and the bug ID, so the run stays green until the bug is fixed and then flags the test for cleanup.
 
 ## structure
 

@@ -12,6 +12,7 @@
       "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--headless=new",
+        "blockedUrlPatterns": ["*umami.is*", "*umami.dev*"],
         "preset": "desktop"
       }
     },

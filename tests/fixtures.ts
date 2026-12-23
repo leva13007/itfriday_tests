@@ -25,6 +25,18 @@ type PageObjects = {
  */
 export const test = base.extend<PageObjects>({
   /**
+   * The site counts visits with Umami. Test runs would show up there as spikes of fake visits,
+   * so the tracker is replaced with an empty script in every page of the context, including
+   * tabs the site opens itself. An empty 200 response, not an aborted request: an abort would
+   * log a console error and fail S-14.
+   */
+  context: async ({ context }, use) => {
+    await context.route(/^https:\/\/([^/]+\.)?umami\.(is|dev)\//, (route) =>
+      route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }),
+    );
+    await use(context);
+  },
+  /**
    * The site is a VitePress SPA: the server sends static HTML, then Vue "hydrates" it.
    * A click that lands before hydration can be lost (seen as a flaky TC-PST-001), so every
    * full page load waits until the Vue app is mounted on #app.

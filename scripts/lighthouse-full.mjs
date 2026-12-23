@@ -53,7 +53,12 @@ writeFileSync(
         collect: {
           url: pages.map((page) => ORIGIN + page.path),
           numberOfRuns: runs,
-          settings: { chromeFlags: '--headless=new', ...(device === 'desktop' ? { preset: 'desktop' } : {}) },
+          settings: {
+            chromeFlags: '--headless=new',
+            // Keep test runs out of the site's visitor analytics (same as in lighthouserc*.json).
+            blockedUrlPatterns: ['*umami.is*', '*umami.dev*'],
+            ...(device === 'desktop' ? { preset: 'desktop' } : {}),
+          },
         },
         upload: { target: 'filesystem', outputDir },
       },

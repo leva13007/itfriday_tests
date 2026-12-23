@@ -103,7 +103,7 @@ The site's own source files (Markdown) are **not** used as an oracle for content
 | Automation (phases 3–4) | Playwright + TypeScript, `@axe-core/playwright` |
 | CI | Not yet: tests are run manually (see roadmap phase 5) |
 
-**Production-only rules.** Tests are read-only (the site has no write paths anyway). Automated crawls are throttled. Nothing is run in a tight loop against the live site.
+**Production-only rules.** Tests are read-only (the site has no write paths anyway). Automated crawls are throttled. Nothing is run in a tight loop against the live site. The site's visitor analytics (Umami) is blocked in automated runs, so tests don't distort the visit statistics.
 
 ## 7. Defect management
 

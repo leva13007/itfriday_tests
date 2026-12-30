@@ -130,9 +130,9 @@ docs/                      # see docs/README.md for the full map
 - **Phase 3, automation basics:** done. Playwright + TypeScript suite.
 - **Phase 4, automation coverage:** done. Page Object Model; checks over every page (links, anchors, files, SEO, UA/EN parity, language switcher, data consistency). Playwright tests (incl. axe accessibility, keyboard, visual regression) plus Lighthouse CI.
 - **Since phase 4:** tests for BUG-004, BUG-007 and BUG-008, and the [onboarding guide](docs/onboarding.md).
-- **2026-12-29, after the site redesign:** BUG-001…008 and SUG-001…005 are fixed on the site, retested and closed. The tests match the new menu, home page, footer, 404 page and wiki. One new bug: BUG-009 (two English screen reader labels). Now **99 Playwright tests in 10 files** (71 in desktop Chrome, the rest `@mobile` in the two mobile projects) and **51 test cases, 50 automated** (TC-LNK-005 is manual-only: LinkedIn blocks automated requests).
+- **2026-12-29, after the site redesign:** BUG-001…008 and SUG-001…005 are fixed on the site, retested and closed. The tests match the new menu, home page, footer, 404 page and wiki. New tests cover search, the topic filter, transcripts, chats, timecodes, the next stream card and the language of links. Two new bugs: BUG-009 (two English screen reader labels) and BUG-010 (a link on EN pages opens the Ukrainian home page). Now **118 Playwright tests in 11 files** (90 in desktop Chrome, the rest `@mobile` in the two mobile projects) and **62 test cases, 61 automated** (TC-LNK-005 is manual-only: LinkedIn blocks automated requests).
 - **Oracle:** `test-data/` covers streams #001–#033 and all 8 speakers; dates and videos of #023–#033 are checked against YouTube.
-- **Still red:** the 18 screenshots of TC-VIS-002 (baselines from before the redesign).
+- **Visual baselines** (TC-VIS-002) are re-captured after the redesign and reviewed. New streams and posts no longer change them.
 - **Phase 5, CI and reporting:** not started; the setup is still to decide. The content oracle (`test-data/`) is still a draft waiting for the site owner's review.
 
 ## next step

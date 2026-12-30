@@ -36,6 +36,14 @@ export function normalisePath(href: string, from: string, origin: string): strin
   return path || '/';
 }
 
+/** Every link of a page: its address and visible text. */
+export function links(html: string): { href: string; text: string }[] {
+  return [...html.matchAll(/<a(\s[^>]*)>([\s\S]*?)<\/a>/g)].flatMap(([, attributes, content]) => {
+    const href = attributes.match(/\shref="([^"]+)"/)?.[1].replace(/&amp;/g, '&');
+    return href ? [{ href, text: content.replace(/<[^>]*>/g, '').trim() }] : [];
+  });
+}
+
 export function internalHrefs(html: string): string[] {
   return [...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)].map((match) => match[1].replace(/&amp;/g, '&'));
 }

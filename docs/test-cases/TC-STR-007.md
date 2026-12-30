@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Module | STR |
-| Requirement | none explicit (consistency oracle, see strategy §7); proposed REQ-022 with BUG-007. Oracle: [`test-data/`](../../test-data/README.md) |
+| Requirement | REQ-022 (since v1.2 of the requirements). Oracle: [`test-data/`](../../test-data/README.md) |
 | Priority | High |
 | Type | Functional (content vs. oracle) |
 | Automation | automated ([`tests/oracle.spec.ts`](../../tests/oracle.spec.ts)), two tests: today's date and a fixed date |
@@ -34,7 +34,7 @@
 
 ## Notes
 
-Priority High, although there is no linked requirement: the schedule page is where people look in the days before a stream (see BUG-007). The next stream comes from the oracle, not from a hard-coded number, so the case keeps working when a new stream is announced every week.
+Priority High: the schedule page is where people look in the days before a stream (see BUG-007). The next stream comes from the oracle, not from a hard-coded number, so the case keeps working when a new stream is announced every week.
 
 Between a stream and the next announcement the check for today's date has nothing to compare and is skipped. Step 3 closes that gap: it repeats the BUG-007 check on any day.
 

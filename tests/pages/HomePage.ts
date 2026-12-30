@@ -7,6 +7,8 @@ export class HomePage {
   readonly nextStream: Locator;
   /** The hero's main button. Scoped by class: the next stream card may link to Telegram too. */
   readonly joinTelegram: Locator;
+  /** "What we talk about" chips: links to the streams list with a topic chosen. Matched by href, the block has no label. */
+  readonly topicLinks: Locator;
   /** "Where to find us" block. No landmark or label of its own, so it is located by class. */
   private readonly channels: Locator;
 
@@ -14,6 +16,7 @@ export class HomePage {
     this.heading = page.getByRole('heading', { level: 1 });
     this.nextStream = page.locator('.home-hero .next');
     this.joinTelegram = page.locator('.home-hero .actions').getByRole('link', { name: /^(Приєднатись у Telegram|Join on Telegram)$/ });
+    this.topicLinks = page.locator('a[href*="/streams/?topic="]');
     this.channels = page.locator('.home-section .channels');
   }
 

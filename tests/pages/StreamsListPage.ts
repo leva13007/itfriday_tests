@@ -3,9 +3,12 @@ import type { Locator, Page } from '@playwright/test';
 /** /streams/ and /en/streams/: the table of all streams, newest first. */
 export class StreamsListPage {
   readonly rows: Locator;
+  /** Topic filter above the table. The first chip is "All". */
+  readonly topicChips: Locator;
 
   constructor(private readonly page: Page) {
     this.rows = page.locator('.vp-doc table tbody tr');
+    this.topicChips = page.getByRole('group', { name: /^(Фільтр за темою|Filter by topic)$/ }).getByRole('button');
   }
 
   async goto(language: 'ua' | 'en' = 'ua'): Promise<void> {

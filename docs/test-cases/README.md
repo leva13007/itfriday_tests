@@ -10,6 +10,7 @@ One file per test case: `TC-<MODULE>-<NNN>.md`. Start from the [test case templa
 | `I18N` | Language switch, UA/EN parity |
 | `WIKI` | Wiki section and sidebar |
 | `STR` | Streams list and stream pages |
+| `SRCH` | Site search |
 | `SPK` | Speakers list and speaker pages |
 | `PST` | Posts |
 | `LNK` | Broken links |
@@ -31,7 +32,7 @@ One file per test case: `TC-<MODULE>-<NNN>.md`. Start from the [test case templa
 
 ## Index
 
-52 test cases · priority: 16 High, 29 Medium, 7 Low · automation: 51 automated (1 partly), 1 manual-only (TC-LNK-005: LinkedIn blocks automated requests)
+62 test cases · priority: 17 High, 35 Medium, 10 Low · automation: 61 automated (1 partly), 1 manual-only (TC-LNK-005: LinkedIn blocks automated requests)
 
 Smoke is covered by the [smoke checklist](../checklists/smoke.md), not by test cases.
 
@@ -51,6 +52,7 @@ Smoke is covered by the [smoke checklist](../checklists/smoke.md), not by test c
 | [TC-I18N-006](TC-I18N-006.md) | Interface texts on EN pages are in English | REQ-004 | Medium | automated (partly) |
 | [TC-I18N-007](TC-I18N-007.md) | Language switcher points to the counterpart on every page | REQ-003 | High | automated |
 | [TC-I18N-008](TC-I18N-008.md) | Menu button labels on UA pages are in Ukrainian | REQ-004 | Low | automated |
+| [TC-I18N-009](TC-I18N-009.md) | Links lead to pages in the same language | REQ-004 | Medium | automated |
 | [TC-WIKI-001](TC-WIKI-001.md) | Wiki sidebar lists all documents in order | REQ-006 | Medium | automated |
 | [TC-WIKI-002](TC-WIKI-002.md) | Wiki sidebar links open the right document and highlight it | REQ-006 | Medium | automated |
 | [TC-WIKI-003](TC-WIKI-003.md) | Wiki sidebar is reachable on mobile | REQ-006, REQ-010 | Medium | automated |
@@ -60,8 +62,17 @@ Smoke is covered by the [smoke checklist](../checklists/smoke.md), not by test c
 | [TC-STR-004](TC-STR-004.md) | Stream list, stream pages and speaker profiles agree on who spoke where | — (consistency) | Medium | automated |
 | [TC-STR-005](TC-STR-005.md) | Streams list matches the expected streams | REQ-016 | Medium | automated |
 | [TC-STR-006](TC-STR-006.md) | Every stream page matches the expected stream | REQ-016 | Medium | automated |
-| [TC-STR-007](TC-STR-007.md) | Schedule page shows the next announced stream | — (consistency) | High | automated |
+| [TC-STR-007](TC-STR-007.md) | Schedule page shows the next announced stream | REQ-022 | High | automated |
 | [TC-STR-008](TC-STR-008.md) | Video cover plays the recording on the stream page | REQ-008 | Medium | automated |
+| [TC-STR-009](TC-STR-009.md) | Every stream has a transcript | REQ-027 | Medium | automated |
+| [TC-STR-010](TC-STR-010.md) | Timecodes open the right moment of the right video | REQ-028 | Medium | automated |
+| [TC-STR-011](TC-STR-011.md) | Chat pages show the messages of their stream | REQ-027 | Low | automated |
+| [TC-STR-012](TC-STR-012.md) | Topic filter shows only the streams of the chosen topic | REQ-026 | Medium | automated |
+| [TC-STR-013](TC-STR-013.md) | Next stream card shows the right state | REQ-022 | High | automated |
+| [TC-STR-014](TC-STR-014.md) | Topic links on the home page open the filtered streams list | REQ-026 | Low | automated |
+| [TC-SRCH-001](TC-SRCH-001.md) | Search finds pages by title | REQ-024 | Medium | automated |
+| [TC-SRCH-002](TC-SRCH-002.md) | Transcripts and chats are not in the search results | REQ-024 | Medium | automated |
+| [TC-SRCH-003](TC-SRCH-003.md) | Search says when nothing is found | REQ-024 | Low | automated |
 | [TC-SPK-001](TC-SPK-001.md) | Speakers list links to every speaker profile | REQ-016 | Medium | automated |
 | [TC-SPK-002](TC-SPK-002.md) | Speaker profile links to the speaker's streams | REQ-007 | High | automated |
 | [TC-SPK-003](TC-SPK-003.md) | Speakers and their profiles match the expected speakers | REQ-016 | Medium | automated |

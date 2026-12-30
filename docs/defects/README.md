@@ -17,6 +17,7 @@ Statuses follow the defect lifecycle in the [test strategy](../test-strategy.md#
 | [BUG-007](BUG-007.md) | Schedule page says the next stream is unannounced while #022 is announced | Minor | **High** | Closed | cycle 1 | [#11](https://github.com/leva13007/itfriday.community/issues/11) |
 | [BUG-008](BUG-008.md) | Repo files `README.md` and `CLAUDE.md` are published as pages | Minor | Medium | Closed | ad hoc (2026-10-08) | — |
 | [BUG-009](BUG-009.md) | Two menu buttons have English labels for screen readers on Ukrainian pages | Trivial | Low | New | retest of BUG-002 | — |
+| [BUG-010](BUG-010.md) | EN pages: "itfriday.community" link opens the Ukrainian home page | Trivial | Low | New | cycle 2, automation | — |
 
 ## Improvement suggestions
 

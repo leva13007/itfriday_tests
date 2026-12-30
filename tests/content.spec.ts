@@ -56,6 +56,94 @@ test.describe('Lists link to every detail page', () => {
   });
 });
 
+test.describe('Topic filter', () => {
+  for (const language of ['ua', 'en'] as const) {
+    test(`TC-STR-012 Topic filter shows only the streams of the chosen topic (${language})`, async ({ page, streamsList }) => {
+      await streamsList.goto(language);
+      // The unfiltered table names the topic of every stream: that is what the filter must agree with.
+      const all = await streamsList.rows.evaluateAll((rows) =>
+        rows.map((row) => ({ number: row.querySelectorAll('td')[0].textContent!.trim(), topic: row.querySelectorAll('td')[3].textContent!.trim() })),
+      );
+      const chips = (await streamsList.topicChips.allInnerTexts()).map((text) => {
+        const [, label, count] = text.trim().match(/^(.+?)\s+(\d+)$/)!;
+        return { label, count: Number(count) };
+      });
+      expect(chips[0].count, 'the "All" chip counts every stream').toBe(all.length);
+      expect(chips.slice(1).map((chip) => chip.label).sort(), 'one chip per topic').toEqual([...new Set(all.map((s) => s.topic))].sort());
+
+      for (const [i, { label, count }] of chips.entries()) {
+        if (i === 0) continue;
+        await streamsList.topicChips.nth(i).click();
+        await expect(streamsList.topicChips.nth(i)).toHaveAttribute('aria-pressed', 'true');
+        const expected = all.filter((s) => s.topic === label).map((s) => s.number);
+        await expect(streamsList.rows.locator('td:first-child'), label).toHaveText(expected);
+        expect.soft(count, `count on "${label}"`).toBe(expected.length);
+      }
+      await streamsList.topicChips.first().click();
+      await expect(streamsList.rows).toHaveCount(all.length);
+      await expect(page).toHaveURL(/\/streams\/$/);
+    });
+
+    test(`TC-STR-014 Topic links on the home page open the filtered streams list (${language})`, async ({ page, homePage, streamsList }) => {
+      await homePage.goto(language);
+      const topics = await homePage.topicLinks.evaluateAll((links) =>
+        links.map((a) => ({ href: a.getAttribute('href')!, label: a.textContent!.replace(/\s*\d+\s*$/, '').trim() })),
+      );
+      expect(topics.length).toBeGreaterThan(1);
+      for (const { href, label } of topics) {
+        await page.goto(href);
+        const pressed = streamsList.topicChips.and(page.locator('[aria-pressed="true"]'));
+        await expect(pressed, href).toHaveCount(1);
+        await expect(pressed, href).toContainText(label);
+      }
+    });
+  }
+});
+
+test.describe('Next stream card', () => {
+  // The site works out the state of the card from the browser's clock, so each state gets a fixed time.
+  const streamed = expectedStreams.find((stream) => stream.number === '033')!; // Friday 25 December 2026, 19:00 London
+  const states = [
+    { name: 'announced', now: '2026-12-24T12:00:00Z' },
+    { name: 'live', now: '2026-12-25T19:30:00Z' },
+    // A Saturday far in the future, so that no announced stream gets in the way.
+    { name: 'not announced', now: '2030-01-05T12:00:00Z' },
+  ] as const;
+
+  for (const { name, now } of states) {
+    test(`TC-STR-013 Next stream card shows the right state: ${name}`, async ({ page, homePage, schedulePage }) => {
+      await page.clock.setFixedTime(new Date(now));
+      for (const language of ['ua', 'en'] as const) {
+        const ua = language === 'ua';
+        for (const { where, open, card } of [
+          { where: 'home', open: () => homePage.goto(language), card: homePage.nextStream },
+          { where: 'schedule', open: () => schedulePage.goto(language), card: schedulePage.nextStream },
+        ]) {
+          await open();
+          const calendar = card.locator('a[href*="calendar.google.com"]');
+          const video = card.locator(`a[href*="${streamed.youtubeId}"]`);
+          const label = `${language} ${where}`;
+          if (name === 'announced') {
+            await expect.soft(card, label).toContainText(ua ? 'пт, 25 грудня' : 'Fri, December 25');
+            await expect.soft(card, label).toContainText('19:00 London / 21:00 Kyiv');
+            await expect.soft(card, label).toContainText(streamed.title[language]);
+            await expect.soft(calendar, `${label}: calendar event at 19:00 London`).toHaveAttribute('href', /dates=20261225T190000Z/);
+          } else if (name === 'live') {
+            await expect.soft(card, label).toContainText(ua ? 'Зараз в ефірі' : 'Live now');
+            await expect.soft(video, `${label}: link to the broadcast`).toBeVisible();
+            await expect.soft(calendar, `${label}: too late for a calendar event`).toHaveCount(0);
+          } else {
+            await expect.soft(card, label).toContainText(ua ? 'пт, 11 січня' : 'Fri, January 11');
+            await expect.soft(card, label).toContainText('19:00 London / 21:00 Kyiv');
+            await expect.soft(card.locator(`a[href="${channels.Telegram}"]`), `${label}: link to the announcements`).toBeVisible();
+            await expect.soft(calendar, `${label}: nothing to add to a calendar`).toHaveCount(0);
+          }
+        }
+      }
+    });
+  }
+});
+
 test.describe('Stream and speaker pages', () => {
   test('TC-STR-002 Stream page shows its key information', async ({ streamPage }) => {
     await streamPage.goto('022');

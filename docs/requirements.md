@@ -2,7 +2,7 @@
 
 The site has no formal specification, so these requirements are **derived** from the live site, its source config and common web standards. Each requirement is testable and has a stable ID.
 
-> Status: **v1.1** (2026-12-29); v1.0 was frozen on 2026-10-07. Derived from the [site source](https://github.com/leva13007/itfriday.community) and verified against the live site (see the live check log). Any change after this point bumps the version and must be reflected in the traceability matrix.
+> Status: **v1.2** (2026-12-30); v1.0 was frozen on 2026-10-07. Derived from the [site source](https://github.com/leva13007/itfriday.community) and verified against the live site (see the live check log). Any change after this point bumps the version and must be reflected in the traceability matrix.
 
 ## Site map (as of 2026-10-07)
 
@@ -49,6 +49,13 @@ Priority: **High** = the site is unusable or embarrassing without it · **Medium
 | REQ-015 | Performance | Lighthouse scores (performance, accessibility, best practices, SEO) are recorded as a baseline for key pages; no pass/fail target yet | Low |
 | REQ-016 | Content | Stream and speaker list pages link to every existing detail page | Medium |
 | REQ-017 | Errors | A non-existent URL shows a 404 page with a way back home | Low |
+| REQ-022 | Content | The home and schedule pages show the next stream: announced, on air, or the next Friday when nothing is announced | High |
+| REQ-024 | Search | The search finds streams, speakers and posts by title, in both languages; transcripts and chats are left out | Medium |
+| REQ-026 | Content | The streams list can be filtered by topic | Medium |
+| REQ-027 | Content | Every stream has a transcript page; streams with a saved chat have a chat page | Medium |
+| REQ-028 | Content | Timecodes open the right moment of the stream's video | Medium |
+
+REQ-018…021, REQ-023 and REQ-025 are proposed in the [defect register](defects/README.md) and not part of this version.
 
 ## Live check log
 
@@ -65,6 +72,7 @@ Priority: **High** = the site is unusable or embarrassing without it · **Medium
 | 2026-10-07 | Performance target? | Record a baseline only, no pass/fail threshold (REQ-015) |
 | 2026-10-07 | Which browsers? | Chrome and Safari, desktop and mobile (see the test plan) |
 | 2026-12-29 | The site was redesigned (short header menu, new footer, wiki overview page) | v1.1: REQ-002 covers the footer too, REQ-006 includes the overview page. The site map above still describes 2026-10-07 |
+| 2026-12-30 | New features: search, topic filter, transcripts, chats, timecodes, next stream card | v1.2: REQ-022 and REQ-024 accepted from the proposals, REQ-026…028 added |
 
 ## Open questions
 

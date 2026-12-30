@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage';
 import { MobileMenu } from './pages/MobileMenu';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SchedulePage } from './pages/SchedulePage';
+import { SearchBox } from './pages/SearchBox';
 import { SpeakerPage } from './pages/SpeakerPage';
 import { StreamPage } from './pages/StreamPage';
 import { StreamsListPage } from './pages/StreamsListPage';
@@ -20,6 +21,7 @@ type PageObjects = {
   speakerPage: SpeakerPage;
   notFound: NotFoundPage;
   schedulePage: SchedulePage;
+  searchBox: SearchBox;
   wikiPage: WikiPage;
 };
 
@@ -77,6 +79,7 @@ export const test = base.extend<PageObjects>({
   speakerPage: async ({ page }, use) => use(new SpeakerPage(page)),
   notFound: async ({ page }, use) => use(new NotFoundPage(page)),
   schedulePage: async ({ page }, use) => use(new SchedulePage(page)),
+  searchBox: async ({ page }, use) => use(new SearchBox(page)),
   wikiPage: async ({ page }, use) => use(new WikiPage(page)),
 });
 

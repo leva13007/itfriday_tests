@@ -96,7 +96,9 @@ test('TC-A11Y-003 Header is fully operable with the keyboard', async ({ page, he
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/en\/$/);
 
-  // Theme toggle: Space switches the theme.
+  // Theme toggle: Space switches the theme. On a freshly opened page, because after a language switch
+  // the site moves focus to the top of the page, and the key press could miss the toggle.
+  await page.goto('/');
   await header.themeToggle.focus();
   await page.keyboard.press('Space');
   await expect(page.locator('html')).toHaveClass(/dark/);

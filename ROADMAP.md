@@ -92,7 +92,7 @@ Goal: first green Playwright run.
 
 - [ ] Content oracle: expected streams and speakers in `test-data/`, checked by TC-STR-005, TC-STR-006, TC-SPK-003, TC-STR-007 *(draft generated from the site 2026-10-07, waiting for the site owner's review)*
 
-**Done when:** every `candidate` TC is `automated` or has a written reason why not. *(Met 2026-10-07: 41 of 42 automated; TC-LNK-005 stays manual-only because LinkedIn blocks automated requests. Since then 48 TCs, 47 automated.)*
+**Done when:** every `candidate` TC is `automated` or has a written reason why not. *(Met 2026-10-07: 41 of 42 automated; TC-LNK-005 stays manual-only because LinkedIn blocks automated requests. Since then 62 TCs, 61 automated.)*
 
 ## Phase 5: CI and reporting 💭
 

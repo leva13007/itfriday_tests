@@ -36,9 +36,13 @@
 
 Not executed in cycle 1 (no baseline yet). Automated in phase 4 with Playwright `toHaveScreenshot`.
 
+The automated version keeps weekly content out of the comparison: the browser date is fixed to 2026-12-24, tables show only their three oldest rows, and the latest posts, temporary notes and growing counters are hidden. A difference therefore means a layout or style change, or an edit of the page itself. Up to 20 pixels may differ.
+
 ## Execution history
 
 | Date | Browser / device | Result | Bug | Tester |
 |---|---|---|---|---|
 | 2026-10-07 | — | Not run · Excluded in cycle 1 (needs baseline) | — | automation (supervised) |
 | 2026-10-07 | Chromium + WebKit emulation (Playwright 1.63) | Pass · 18/18 screenshots match the baseline, 3 runs in a row | — | automated |
+| 2026-12-29 | Chromium + WebKit emulation (Playwright 1.63) | Fail · 18/18 differ, expected: the site was redesigned, the baseline was from before it | — | automated |
+| 2026-12-30 | Chromium + WebKit emulation (Playwright 1.63) | Pass · 18/18 match the new baseline. Also compared with a local build that has one more stream and post: no differences | — | automated |

@@ -1,9 +1,17 @@
 {
-  "source": "Generated from the live site (deploy of Tue, 06 Oct 2026 16:47 GMT) on 2026-10-07.",
+  "source": "Five speakers generated from the live site on 2026-10-07; andrii-tkach, vladyslav-barankevych and yuliia-kaiunko added from the live site on 2026-12-29.",
   "reviewed": false,
   "reviewedBy": null,
   "reviewedOn": null,
   "speakers": [
+    {
+      "slug": "andrii-tkach",
+      "name": {
+        "ua": "Андрій Ткач",
+        "en": "Andrii Tkach"
+      },
+      "linkedin": "https://www.linkedin.com/in/andriitkach/"
+    },
     {
       "slug": "ihor-kotov",
       "name": {
@@ -43,6 +51,22 @@
         "en": "Serhii Lytvyn"
       },
       "linkedin": "https://www.linkedin.com/in/serhiilytvyn/"
+    },
+    {
+      "slug": "vladyslav-barankevych",
+      "name": {
+        "ua": "Владислав Баранкевич",
+        "en": "Vladyslav Barankevych"
+      },
+      "linkedin": "https://www.linkedin.com/in/vladyslav-barankevych/"
+    },
+    {
+      "slug": "yuliia-kaiunko",
+      "name": {
+        "ua": "Юлія Каюнко",
+        "en": "Yuliia Kaiunko"
+      },
+      "linkedin": "https://www.linkedin.com/in/yulia-kaynko/"
     }
   ]
 }

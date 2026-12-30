@@ -21,22 +21,18 @@
 
 | UA item | UA target | EN item | EN target |
 |---|---|---|---|
-| Про нас | `/about` | About | `/en/about` |
 | Стріми | `/streams/` | Streams | `/en/streams/` |
 | Спікери | `/speakers` | Speakers | `/en/speakers` |
-| Стати спікером | `/speak` | Become a Speaker | `/en/speak` |
 | Публікації | `/posts/` | Posts | `/en/posts/` |
-| Вікі | `/wiki/mission` | Wiki | `/en/wiki/mission` |
-| Розклад | `/schedule` | Schedule | `/en/schedule` |
-| Issues | `/issues` | Issues | `/en/issues` |
+| Про нас | `/about` | About | `/en/about` |
 
 ## Steps
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Open `/` | Ukrainian home page loads; the header shows all 8 UA nav items in the order from the test data |
+| 1 | Open `/` | Ukrainian home page loads; the header shows all 4 UA nav items in the order from the test data |
 | 2 | Click each UA nav item in turn (return to `/` between clicks is not needed) | Each click opens the target from the test data; the page has content and a heading, no 404 or blank page |
-| 3 | Open `/en/` | English home page loads; the header shows all 8 EN nav items |
+| 3 | Open `/en/` | English home page loads; the header shows all 4 EN nav items |
 | 4 | Click each EN nav item in turn | Each click opens the EN target from the test data; no item leads into the UA version |
 
 ## Postconditions
@@ -45,7 +41,7 @@
 
 ## Notes
 
-TC-NAV-001 covers the "Стріми" item in more depth (active state, content). This case is the full sweep.
+TC-NAV-001 covers the "Стріми" item in more depth (active state, content). This case is the full sweep. The other sections are linked from the footer: TC-NAV-006.
 
 ## Execution history
 

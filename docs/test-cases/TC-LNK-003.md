@@ -17,15 +17,15 @@
 
 ## Test data
 
-- YouTube → `https://youtube.com/@zloyleva`; LinkedIn → `https://www.linkedin.com/company/it-friday/`; Telegram → `https://t.me/+QRJNFfHaLxMwYzcy`
+- YouTube → `https://youtube.com/@zloyleva`; Twitch → `https://www.twitch.tv/zloyleva`; LinkedIn → `https://www.linkedin.com/company/it-friday/`; Discord → `https://discord.gg/ZpWpDQq2EP`; Telegram → `https://t.me/+QRJNFfHaLxMwYzcy`
 
 ## Steps
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Open `/` | Header shows YouTube, LinkedIn and Telegram icons |
+| 1 | Open `/` | Header shows YouTube, Twitch, LinkedIn, Discord and Telegram icons |
 | 2 | Hover each icon | Each URL matches the test data |
-| 3 | Repeat on `/en/` | Same 3 icons with the same targets |
+| 3 | Repeat on `/en/` | Same 5 icons with the same targets |
 
 ## Postconditions
 

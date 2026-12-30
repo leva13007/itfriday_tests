@@ -40,3 +40,4 @@ Comes from the [global UI exploratory session](../cycles/2026-10-cycle-1/explora
 | Date | Browser / device | Result | Bug | Tester |
 |---|---|---|---|---|
 | 2026-10-07 | Chrome 154 (exploratory, scripted) | Fail · Олег Левченко's profile misses #012 | BUG-006 | automation (supervised) |
+| 2026-12-29 | Playwright 1.63 | Pass · 33 streams, 8 speakers | BUG-006 fixed | automated |

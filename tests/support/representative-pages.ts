@@ -8,7 +8,7 @@ export const representativePages = [
   { name: 'home', path: '/' },
   { name: 'about', path: '/about' },
   { name: 'streams-list', path: '/streams/' },
-  { name: 'stream-newest', path: '/streams/022' },
+  { name: 'stream-newest', path: '/streams/033' },
   { name: 'stream-oldest', path: '/streams/001' },
   { name: 'speaker', path: '/speakers/oleh-levchenko' },
   { name: 'post', path: '/posts/2026-06-22-web-push-api' },

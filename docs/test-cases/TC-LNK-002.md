@@ -1,4 +1,4 @@
-# TC-LNK-002: Home page hero buttons point to the community channels
+# TC-LNK-002: Home page links point to the community channels
 
 | Field | Value |
 |---|---|
@@ -17,20 +17,23 @@
 
 ## Test data
 
-| Button | Expected target |
+| Link in "Where to find us" | Expected target |
 |---|---|
-| YouTube Live → | `https://youtube.com/@zloyleva` |
-| LinkedIn | `https://www.linkedin.com/company/it-friday/` |
+| YouTube | `https://youtube.com/@zloyleva` |
+| Twitch | `https://www.twitch.tv/zloyleva` |
 | Telegram | `https://t.me/+QRJNFfHaLxMwYzcy` |
 | Discord | `https://discord.gg/ZpWpDQq2EP` |
+| LinkedIn | `https://www.linkedin.com/company/it-friday/` |
+
+The hero button "Приєднатись у Telegram" / "Join on Telegram" opens the same Telegram invite.
 
 ## Steps
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Open `/` | Hero shows 4 buttons |
-| 2 | Hover each button and read the URL in the status bar | Each URL matches the test data |
-| 3 | Click each button | The target site opens: the channel, the company page, the Telegram invite and the Discord invite are valid (not expired or deleted) |
+| 1 | Open `/`, then `/en/` | The hero shows the Telegram button; the "Where to find us" block shows 5 channels |
+| 2 | Hover each link and read the URL in the status bar | Each URL matches the test data |
+| 3 | Click each link | The target site opens: the YouTube and Twitch channels, the company page, the Telegram invite and the Discord invite are valid (not expired or deleted) |
 
 ## Postconditions
 

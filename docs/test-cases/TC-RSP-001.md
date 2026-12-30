@@ -23,8 +23,8 @@
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Open `/` | The header shows the logo and a hamburger button; the 8 nav items are not shown inline |
-| 2 | Tap the hamburger button | A full-screen menu opens with all 8 nav items, the language switcher, the theme toggle and the social icons |
+| 1 | Open `/` | The header shows the logo and a hamburger button; the 4 nav items are not shown inline |
+| 2 | Tap the hamburger button | A full-screen menu opens with all 4 nav items, the language switcher, the theme toggle and the social icons |
 | 3 | Tap the close button | The menu closes |
 
 ## Postconditions

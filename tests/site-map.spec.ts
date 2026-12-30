@@ -57,8 +57,6 @@ test.describe('Site map @sitemap', () => {
   });
 
   test('TC-SEO-002 Every page has its own meta description', async () => {
-    test.info().annotations.push({ type: 'issue', description: 'BUG-001' });
-    test.fail();
     for (const language of ['ua', 'en'] as const) {
       const group = pages.filter((p) => isEnglish(p.path) === (language === 'en'));
       const descriptions = new Set(group.map((p) => meta(p.html, 'name', 'description')));
@@ -121,8 +119,6 @@ test.describe('Site map @sitemap', () => {
   });
 
   test('L-C12 No links use a scheme that browsers block (e.g. chrome://)', async () => {
-    test.info().annotations.push({ type: 'issue', description: 'BUG-005' });
-    test.fail();
     const blocked = pages.flatMap((page) =>
       internalHrefs(page.html)
         .filter((href) => /^[a-z][a-z0-9+.-]*:/i.test(href) && !/^(https?|mailto|tel):/i.test(href))

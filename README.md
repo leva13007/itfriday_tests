@@ -129,12 +129,15 @@ docs/                      # see docs/README.md for the full map
 - **Phase 2, cycle 1 manual execution:** closed with deviations, signed off 2026-10-07. 33/37 executed test cases passed; 7 bugs and 5 suggestions ([summary report](docs/cycles/2026-10-cycle-1/README.md)). Manual-only checks carry over to the next cycle.
 - **Phase 3, automation basics:** done. Playwright + TypeScript suite.
 - **Phase 4, automation coverage:** done. Page Object Model; checks over every page (links, anchors, files, SEO, UA/EN parity, language switcher, data consistency). Playwright tests (incl. axe accessibility, keyboard, visual regression) plus Lighthouse CI.
-- **Since phase 4:** expected-failure tests for BUG-007 (TC-STR-007, schedule vs. the next stream in the oracle), BUG-004 (TC-A11Y-005, contrast without exclusions) and BUG-008 (TC-ERR-002, repo files published as pages); [onboarding guide](docs/onboarding.md). Now **97 Playwright tests in 10 files** (69 in desktop Chrome, the rest `@mobile` in the two mobile projects) and **49 test cases, 48 automated** (TC-LNK-005 is manual-only: LinkedIn blocks automated requests).
+- **Since phase 4:** tests for BUG-004, BUG-007 and BUG-008, and the [onboarding guide](docs/onboarding.md).
+- **2026-12-29, after the site redesign:** BUG-001…008 and SUG-001…005 are fixed on the site, retested and closed. The tests match the new menu, home page, footer, 404 page and wiki. One new bug: BUG-009 (two English screen reader labels). Now **99 Playwright tests in 10 files** (71 in desktop Chrome, the rest `@mobile` in the two mobile projects) and **51 test cases, 50 automated** (TC-LNK-005 is manual-only: LinkedIn blocks automated requests).
+- **Oracle:** `test-data/` covers streams #001–#033 and all 8 speakers; dates and videos of #023–#033 are checked against YouTube.
+- **Still red:** the 18 screenshots of TC-VIS-002 (baselines from before the redesign).
 - **Phase 5, CI and reporting:** not started; the setup is still to decide. The content oracle (`test-data/`) is still a draft waiting for the site owner's review.
 
 ## next step
 
-File the 8 bugs and 5 suggestions from [`docs/defects/`](docs/defects/README.md) as GitHub Issues with the templates, and link each issue in the register, its TC and the traceability matrix.
+Review `test-data/` with the [review checklist](test-data/README.md#review-checklist) (site owner).
 
 ## resources
 

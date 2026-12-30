@@ -20,7 +20,7 @@ VitePress publishes every `.md` file in its source folder, and the source folder
 
 ## Test data
 
-- URLs: `/README`, `/README.html`, `/CLAUDE`, `/CLAUDE.html` (the repo-root `.md` files that aren't site content; extend the list if the site repo gets new ones)
+- URLs: `/README`, `/README.html`, `/CLAUDE`, `/CLAUDE.html`, `/AGENTS`, `/CHANGELOG`, `/notes/README` (the `.md` files that aren't site content; extend the list if the site repo gets new ones)
 
 ## Steps
 
@@ -37,3 +37,4 @@ VitePress publishes every `.md` file in its source folder, and the source folder
 | Date | Browser / device | Result | Bug | Tester |
 |---|---|---|---|---|
 | 2026-10-08 | curl | Fail · all four URLs return 200 | [BUG-008](../defects/BUG-008.md) | manual |
+| 2026-12-29 | Playwright 1.63 | Pass | BUG-008 fixed | automated |

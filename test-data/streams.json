@@ -1,5 +1,5 @@
 {
-  "source": "Generated from the live site (deploy of Tue, 06 Oct 2026 16:47 GMT) on 2026-10-07.",
+  "source": "#001–#022 generated from the live site on 2026-10-07 (deploy of 2026-10-06). #023–#033 and the list topics of #005, #013 and #017 from the live site on 2026-12-29 (deploy of 2026-12-29). Dates, numbers and video IDs of #023–#033 also checked against YouTube.",
   "reviewed": false,
   "reviewedBy": null,
   "reviewedOn": null,
@@ -79,8 +79,8 @@
         "en": "CTO, Metal & Laravel + Inertia.js · Oleh Talanov"
       },
       "listTopic": {
-        "ua": "CTO, метал і Laravel + Inertia.js · інтерв'ю з Олегом Талановим",
-        "en": "CTO, metal & Laravel + Inertia.js · interview with Oleh Talanov"
+        "ua": "CTO, метал і Laravel + Inertia.js",
+        "en": "CTO, Metal & Laravel + Inertia.js"
       },
       "speakers": [
         "oleh-levchenko",
@@ -212,7 +212,7 @@
         "en": "Structured Interviews & the STAR Method"
       },
       "listTopic": {
-        "ua": "Структуроване інтерв'ю та метод STAR",
+        "ua": "STAR-метод: як ставити питання, щоб бачити факти, а не завчені відповіді",
         "en": "Structured Interviews & the STAR Method"
       },
       "speakers": [
@@ -277,7 +277,7 @@
         "en": "Live Build: Mini X in 2 Hours with an AI Agent"
       },
       "listTopic": {
-        "ua": "Живий кодинг: mini X за 2 години з AI-агентом",
+        "ua": "Створюємо міні-Twitter за 2 години з AI-агентом наживо",
         "en": "Live Build: Mini X in 2 Hours with an AI Agent"
       },
       "speakers": [
@@ -365,6 +365,185 @@
         "serhii-lytvyn"
       ],
       "youtubeId": "icenkn7tmdY"
+    },
+    {
+      "number": "023",
+      "date": "2026-10-16",
+      "title": {
+        "ua": "Pet-проєкт: від ідеї до production",
+        "en": "Pet Project: From Idea to Production"
+      },
+      "listTopic": {
+        "ua": "Pet-проєкт: від ідеї до production",
+        "en": "Pet Project: From Idea to Production"
+      },
+      "speakers": [
+        "oleksandr-blazheiko"
+      ],
+      "youtubeId": "3psATdryIYA"
+    },
+    {
+      "number": "024",
+      "date": "2026-10-23",
+      "title": {
+        "ua": "Нова AWS Lambda для AI-агентів: що я привіз з ServerlessDays Cardiff",
+        "en": "The New AWS Lambda for AI Agents: What I Brought Back from ServerlessDays Cardiff"
+      },
+      "listTopic": {
+        "ua": "Нова AWS Lambda для AI-агентів: що я привіз з ServerlessDays Cardiff",
+        "en": "The New AWS Lambda for AI Agents: What I Brought Back from ServerlessDays Cardiff"
+      },
+      "speakers": [
+        "oleh-levchenko"
+      ],
+      "youtubeId": "uzaPapLB6B8"
+    },
+    {
+      "number": "025",
+      "date": "2026-10-30",
+      "title": {
+        "ua": "IT-найм без фільтрів: рекрутер vs розробник, ч.1 · Юлія Каюнко",
+        "en": "Hiring Without Filters: Recruiter vs Developer, Part 1 · Yuliia Kaiunko"
+      },
+      "listTopic": {
+        "ua": "IT-найм без фільтрів: рекрутер vs розробник, ч.1",
+        "en": "Hiring Without Filters: Recruiter vs Developer, Part 1"
+      },
+      "speakers": [
+        "oleh-levchenko",
+        "yuliia-kaiunko"
+      ],
+      "youtubeId": "0MRUaILCrVY"
+    },
+    {
+      "number": "026",
+      "date": "2026-11-06",
+      "title": {
+        "ua": "RAG чи AI-агент: що обрати для пошуку по документах?",
+        "en": "RAG or an AI Agent: Which to Choose for Document Search?"
+      },
+      "listTopic": {
+        "ua": "RAG чи AI-агент: що обрати для пошуку по документах?",
+        "en": "RAG or an AI Agent: Which to Choose for Document Search?"
+      },
+      "speakers": [
+        "oleh-levchenko"
+      ],
+      "youtubeId": "aSMQZ5RQU3Q"
+    },
+    {
+      "number": "027",
+      "date": "2026-11-13",
+      "title": {
+        "ua": "Як знайти роботу в IT зараз: досвід з мобілки і вебу · Владислав Баранкевич",
+        "en": "How to Find a Tech Job Right Now: Mobile and Web Experience · Vladyslav Barankevych"
+      },
+      "listTopic": {
+        "ua": "Як знайти роботу в IT зараз: досвід з мобілки і вебу",
+        "en": "How to Find a Tech Job Right Now: Mobile and Web Experience"
+      },
+      "speakers": [
+        "oleh-levchenko",
+        "vladyslav-barankevych"
+      ],
+      "youtubeId": "3WpBVJVnJAQ"
+    },
+    {
+      "number": "028",
+      "date": "2026-11-20",
+      "title": {
+        "ua": "JavaScript виправив Date через 30 років: розбираємо Temporal API",
+        "en": "JavaScript Fixed Date After 30 Years: Inside the Temporal API"
+      },
+      "listTopic": {
+        "ua": "JavaScript виправив Date через 30 років: розбираємо Temporal API",
+        "en": "JavaScript Fixed Date After 30 Years: Inside the Temporal API"
+      },
+      "speakers": [
+        "oleh-levchenko"
+      ],
+      "youtubeId": "oA8vXBOu8S0"
+    },
+    {
+      "number": "029",
+      "date": "2026-11-27",
+      "title": {
+        "ua": "AI в команді: правила, скіли і хто тепер потрібен",
+        "en": "AI in the Team: Rules, Skills and Who We Need Now"
+      },
+      "listTopic": {
+        "ua": "AI в команді: правила, скіли і хто тепер потрібен",
+        "en": "AI in the Team: Rules, Skills and Who We Need Now"
+      },
+      "speakers": [
+        "oleh-levchenko"
+      ],
+      "youtubeId": "d6rjxuP78jE"
+    },
+    {
+      "number": "030",
+      "date": "2026-12-04",
+      "title": {
+        "ua": "У коді Senior, на дзвінку Junior: як прокачати робочу англійську",
+        "en": "Senior in Code, Junior on the Call: Leveling Up Your Workplace English"
+      },
+      "listTopic": {
+        "ua": "У коді Senior, на дзвінку Junior: як прокачати робочу англійську",
+        "en": "Senior in Code, Junior on the Call: Leveling Up Your Workplace English"
+      },
+      "speakers": [
+        "serhii-lytvyn"
+      ],
+      "youtubeId": "p9mb8sm-6r0"
+    },
+    {
+      "number": "031",
+      "date": "2026-12-11",
+      "title": {
+        "ua": "Чому вас не наймають: HR розбирає, де ламається пошук роботи, ч.2 · Юлія Каюнко",
+        "en": "Why Aren't You Getting Hired: HR on Where Your Job Search Breaks, Part 2 · Yuliia Kaiunko"
+      },
+      "listTopic": {
+        "ua": "Чому вас не наймають: HR розбирає, де ламається пошук роботи, ч.2",
+        "en": "Why Aren't You Getting Hired: HR on Where Your Job Search Breaks, Part 2"
+      },
+      "speakers": [
+        "oleh-levchenko",
+        "yuliia-kaiunko"
+      ],
+      "youtubeId": "LMh4nEtVAOE"
+    },
+    {
+      "number": "032",
+      "date": "2026-12-18",
+      "title": {
+        "ua": "Один API на C#, Node.js, Go і Rust: з чого почати бекенд · Андрій Ткач",
+        "en": "One API in C#, Node.js, Go and Rust: Where to Start with Backend · Andrii Tkach"
+      },
+      "listTopic": {
+        "ua": "Один API на C#, Node.js, Go і Rust: з чого почати бекенд",
+        "en": "One API in C#, Node.js, Go and Rust: Where to Start with Backend"
+      },
+      "speakers": [
+        "andrii-tkach"
+      ],
+      "youtubeId": "xPDxEOMf9_M"
+    },
+    {
+      "number": "033",
+      "date": "2026-12-25",
+      "title": {
+        "ua": "250 відгуків, 16 співбесід, перші $100 з YouTube: наш 2026 в IT",
+        "en": "250 Applications, 16 Interviews, the First $100 from YouTube: Our 2026 in IT"
+      },
+      "listTopic": {
+        "ua": "250 відгуків, 16 співбесід, перші $100 з YouTube: наш 2026 в IT",
+        "en": "250 Applications, 16 Interviews, the First $100 from YouTube: Our 2026 in IT"
+      },
+      "speakers": [
+        "oleh-levchenko"
+      ],
+      "youtubeId": "4pHievsuMZA"
     }
   ]
 }

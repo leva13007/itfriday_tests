@@ -2,7 +2,7 @@
 
 The site has no formal specification, so these requirements are **derived** from the live site, its source config and common web standards. Each requirement is testable and has a stable ID.
 
-> Status: **frozen v1.0** (2026-10-07). Derived from the [site source](https://github.com/leva13007/itfriday.community) and verified against the live site (see the live check log). Any change after this point bumps the version and must be reflected in the traceability matrix.
+> Status: **v1.1** (2026-12-29); v1.0 was frozen on 2026-10-07. Derived from the [site source](https://github.com/leva13007/itfriday.community) and verified against the live site (see the live check log). Any change after this point bumps the version and must be reflected in the traceability matrix.
 
 ## Site map (as of 2026-10-07)
 
@@ -24,7 +24,7 @@ The site has no formal specification, so these requirements are **derived** from
 
 URLs work both with and without `.html` (`/streams/022` and `/streams/022.html` both return 200).
 
-Global elements: header with logo (light/dark variants), 8 nav items, language switcher, theme (dark/light) toggle, social links (YouTube, LinkedIn, Telegram), footer.
+Global elements: header with logo (light/dark variants), site search, 4 nav items (streams, speakers, posts, about), language switcher, theme (dark/light) toggle, social links (YouTube, Twitch, LinkedIn, Discord, Telegram); footer with links to all sections (not shown on wiki pages).
 
 ## Requirements
 
@@ -33,11 +33,11 @@ Priority: **High** = the site is unusable or embarrassing without it · **Medium
 | ID | Area | Requirement | Priority |
 |---|---|---|---|
 | REQ-001 | Availability | Every page in the site map returns HTTP 200 and renders its content | High |
-| REQ-002 | Navigation | Each header nav item opens the correct page, in both languages | High |
+| REQ-002 | Navigation | Each header nav item and footer link opens the correct page, in both languages | High |
 | REQ-003 | i18n | The language switcher moves between the UA and EN version of the *same* page | High |
 | REQ-004 | i18n | Every UA page has an EN counterpart and vice versa | Medium |
 | REQ-005 | Navigation | Clicking the logo returns to the home page of the current language | Medium |
-| REQ-006 | Navigation | The wiki sidebar lists all 4 documents and highlights the current one | Medium |
+| REQ-006 | Navigation | The wiki sidebar lists the overview and all 4 documents and highlights the current one | Medium |
 | REQ-007 | Links | Internal links don't lead to 404 | High |
 | REQ-008 | Links | External links (YouTube, LinkedIn, Telegram, others in content) are reachable | Medium |
 | REQ-009 | Theme | The dark/light toggle works and the logo switches variants | Low |
@@ -64,6 +64,7 @@ Priority: **High** = the site is unusable or embarrassing without it · **Medium
 |---|---|---|
 | 2026-10-07 | Performance target? | Record a baseline only, no pass/fail threshold (REQ-015) |
 | 2026-10-07 | Which browsers? | Chrome and Safari, desktop and mobile (see the test plan) |
+| 2026-12-29 | The site was redesigned (short header menu, new footer, wiki overview page) | v1.1: REQ-002 covers the footer too, REQ-006 includes the overview page. The site map above still describes 2026-10-07 |
 
 ## Open questions
 

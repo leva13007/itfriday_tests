@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures';
 import { representativePages, representativePagesEn } from './support/representative-pages';
+import { headerItems } from './support/site-nav';
 
 /**
  * Mobile navigation test cases (docs/test-cases/TC-RSP-*.md), automated.
@@ -13,7 +14,7 @@ test.describe('Mobile @mobile', () => {
 
     await mobileMenu.open();
     await expect(mobileMenu.screen).toBeVisible();
-    await expect(mobileMenu.links).toHaveCount(8);
+    await expect(mobileMenu.links).toHaveText(headerItems.map((item) => item.ua));
     await expect(mobileMenu.languageGroup).toBeVisible();
     await expect(mobileMenu.appearance).toBeVisible();
 

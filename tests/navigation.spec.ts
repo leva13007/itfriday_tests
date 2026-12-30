@@ -1,26 +1,10 @@
 import { test, expect } from './fixtures';
+import { footerItems, headerItems, urlFor } from './support/site-nav';
 
 /**
  * Navigation test cases (docs/test-cases/TC-NAV-*.md), automated.
  * Each test title starts with the TC ID.
  */
-
-const navItems = [
-  { ua: 'Про нас', en: 'About', path: '/about' },
-  { ua: 'Стріми', en: 'Streams', path: '/streams/' },
-  { ua: 'Спікери', en: 'Speakers', path: '/speakers' },
-  { ua: 'Стати спікером', en: 'Become a Speaker', path: '/speak' },
-  { ua: 'Публікації', en: 'Posts', path: '/posts/' },
-  { ua: 'Вікі', en: 'Wiki', path: '/wiki/mission' },
-  { ua: 'Розклад', en: 'Schedule', path: '/schedule' },
-  { ua: 'Issues', en: 'Issues', path: '/issues' },
-];
-
-// The site serves pages both as "/about" and "/about.html"; links use the ".html" form.
-function urlFor(path: string): RegExp {
-  const escaped = path.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-  return path.endsWith('/') ? new RegExp(`${escaped}$`) : new RegExp(`${escaped}(\\.html)?$`);
-}
 
 test('TC-NAV-001 Header "Стріми" link opens the streams list (UA)', async ({ page, header, streamsList }) => {
   await page.goto('/');
@@ -32,14 +16,14 @@ test('TC-NAV-001 Header "Стріми" link opens the streams list (UA)', async 
 
 test('TC-NAV-002 Every header nav item opens its page (UA and EN)', async ({ page, header }) => {
   await page.goto('/');
-  for (const item of navItems) {
+  for (const item of headerItems) {
     await header.navLink(item.ua).click();
     await expect(page).toHaveURL(urlFor(item.path));
     await expect(page.locator('.vp-doc h1')).toBeVisible();
   }
 
   await page.goto('/en/');
-  for (const item of navItems) {
+  for (const item of headerItems) {
     await header.navLink(item.en).click();
     await expect(page).toHaveURL(urlFor('/en' + item.path));
     await expect(page.locator('.vp-doc h1')).toBeVisible();
@@ -85,4 +69,17 @@ test('TC-NAV-005 Theme choice persists after reload and navigation', async ({ pa
   await header.navLink('Про нас').click();
   await expect(page).toHaveURL(/\/about(\.html)?$/);
   await expect(html).toHaveClass(/dark/);
+});
+
+test('TC-NAV-006 Every footer link opens its page (UA and EN)', async ({ page, footer }) => {
+  test.setTimeout(60_000);
+  for (const [language, home, prefix] of [['ua', '/', ''], ['en', '/en/', '/en']] as const) {
+    for (const item of footerItems) {
+      // Start from the home page every time: wiki pages have no footer to click next.
+      await page.goto(home);
+      await footer.link(item[language]).click();
+      await expect(page).toHaveURL(urlFor(prefix + item.path));
+      await expect(page.locator('.vp-doc h1')).toBeVisible();
+    }
+  }
 });

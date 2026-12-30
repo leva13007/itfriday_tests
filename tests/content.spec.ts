@@ -1,4 +1,6 @@
 import { test, expect } from './fixtures';
+import { channels } from './support/site-nav';
+import { expectedStreams } from './support/test-data';
 
 /**
  * Content test cases: lists, stream and speaker pages, wiki, 404, external links.
@@ -74,6 +76,27 @@ test.describe('Stream and speaker pages', () => {
     await expect(speakerPage.heading).toHaveText(/Сергій Литвин/);
   });
 
+  test('TC-STR-008 Video cover plays the recording on the stream page', async ({ page, streamPage }) => {
+    // YouTube is blocked, so that runs don't add views to the recording: the test checks that the
+    // right player is put on the page, not YouTube itself. Routing turns off the browser cache,
+    // which is acceptable here because the test opens only two pages.
+    await page.route(/youtube(-nocookie)?\.com|ytimg\.com/, (route) => route.abort());
+    const { number, youtubeId } = expectedStreams.find((stream) => stream.number === '022')!;
+
+    for (const language of ['ua', 'en'] as const) {
+      await streamPage.goto(number, language);
+      const url = page.url();
+      // Without JavaScript the cover is a plain link to the same video.
+      await expect(streamPage.videoCover, `${language}: cover`).toHaveAttribute('href', new RegExp(`youtube\\.com/watch\\?v=${youtubeId}$`));
+      await expect(streamPage.videoPlayer, `${language}: no player before the click`).toHaveCount(0);
+
+      await streamPage.videoCover.click();
+      await expect(streamPage.videoPlayer, `${language}: player`).toHaveAttribute('src', new RegExp(`/embed/${youtubeId}\\b`));
+      await expect(streamPage.videoCover, `${language}: cover is replaced`).toHaveCount(0);
+      expect(page.url(), `${language}: the visitor stays on the page`).toBe(url);
+    }
+  });
+
   test('TC-SPK-002 Speaker profile links to the speaker\'s streams', async ({ page, speakerPage }) => {
     await speakerPage.goto('serhii-lytvyn');
     await expect.poll(() => speakerPage.photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -86,8 +109,6 @@ test.describe('Stream and speaker pages', () => {
   });
 
   test('TC-STR-004 Stream list, stream pages and speaker profiles agree on who spoke where', async ({ page, streamsList }) => {
-    test.info().annotations.push({ type: 'issue', description: 'BUG-006' });
-    test.fail();
     test.setTimeout(120_000);
 
     for (const language of ['ua', 'en'] as const) {
@@ -129,11 +150,11 @@ test.describe('Stream and speaker pages', () => {
 
 test.describe('Wiki', () => {
   const documents = {
-    ua: ['Місія', 'Цінності', 'Формати стрімів', 'Управління'],
-    en: ['Mission', 'Values', 'Stream Formats', 'Governance'],
+    ua: ['Огляд', 'Місія', 'Цінності', 'Формати стрімів', 'Управління'],
+    en: ['Overview', 'Mission', 'Values', 'Stream Formats', 'Governance'],
   };
 
-  test('TC-WIKI-001 Wiki sidebar lists all 4 documents in order', async ({ wikiPage }) => {
+  test('TC-WIKI-001 Wiki sidebar lists all documents in order', async ({ wikiPage }) => {
     await wikiPage.goto('mission');
     await expect(wikiPage.groupTitle).toHaveText('Документи');
     await expect(wikiPage.items).toHaveText(documents.ua);
@@ -145,7 +166,7 @@ test.describe('Wiki', () => {
   test('TC-WIKI-002 Wiki sidebar links open the right document and highlight it', async ({ page, wikiPage }) => {
     await wikiPage.goto('mission');
     await expect(wikiPage.item('Місія')).toHaveClass(/is-active/);
-    for (const [name, slug] of [['Цінності', 'values'], ['Формати стрімів', 'formats'], ['Управління', 'governance']]) {
+    for (const [name, slug] of [['Огляд', ''], ['Цінності', 'values'], ['Формати стрімів', 'formats'], ['Управління', 'governance']]) {
       await wikiPage.link(name).click();
       await expect(page).toHaveURL(new RegExp(`/wiki/${slug}(\\.html)?$`));
       await expect(wikiPage.item(name)).toHaveClass(/is-active/);
@@ -177,37 +198,31 @@ test.describe('Errors and external links', () => {
   });
 
   test('TC-ERR-002 Repo files are not published as pages', async ({ request }) => {
-    test.info().annotations.push({ type: 'issue', description: 'BUG-008' });
-    test.fail();
-
     // Not linked anywhere, so the crawled site map can't find them: checked by URL.
-    for (const url of ['/README', '/README.html', '/CLAUDE', '/CLAUDE.html']) {
+    for (const url of ['/README', '/README.html', '/CLAUDE', '/CLAUDE.html', '/AGENTS', '/CHANGELOG', '/notes/README']) {
       const response = await request.get(url);
       expect.soft(response.status(), url).toBe(404);
     }
   });
 
-  test('TC-LNK-002 Home page hero buttons point to the community channels', async ({ page }) => {
-    await page.goto('/');
-    const hero = page.locator('.VPHero');
-    const expected = {
-      'YouTube Live →': 'https://youtube.com/@zloyleva',
-      LinkedIn: 'https://www.linkedin.com/company/it-friday/',
-      Telegram: 'https://t.me/+QRJNFfHaLxMwYzcy',
-      Discord: 'https://discord.gg/ZpWpDQq2EP',
-    };
-    for (const [name, href] of Object.entries(expected)) {
-      await expect(hero.getByRole('link', { name })).toHaveAttribute('href', href);
+  test('TC-LNK-002 Home page links point to the community channels', async ({ page, homePage }) => {
+    for (const language of ['ua', 'en'] as const) {
+      await homePage.goto(language);
+      await expect(homePage.joinTelegram).toHaveAttribute('href', channels.Telegram);
+      await expect(homePage.channelLinks).toHaveCount(Object.keys(channels).length);
+      for (const [name, href] of Object.entries(channels)) {
+        await expect(homePage.channel(name), `${language}: ${name}`).toHaveAttribute('href', href);
+      }
     }
     // Only the invite pages are checked over HTTP; LinkedIn blocks automated requests (see TC-LNK-005).
-    const telegram = await page.request.get(expected.Telegram);
+    const telegram = await page.request.get(channels.Telegram);
     expect(await telegram.text()).toContain('tgme_page');
     const discord = await page.request.get('https://discord.com/api/v10/invites/ZpWpDQq2EP');
     expect(discord.status(), 'Discord invite is valid').toBe(200);
   });
 
   test('TC-LNK-003 Header social icons point to the community channels', async ({ page }) => {
-    const expected = ['https://youtube.com/@zloyleva', 'https://www.linkedin.com/company/it-friday/', 'https://t.me/+QRJNFfHaLxMwYzcy'];
+    const expected = [channels.YouTube, channels.Twitch, channels.LinkedIn, channels.Discord, channels.Telegram];
     for (const home of ['/', '/en/']) {
       await page.goto(home);
       const hrefs = await page.locator('.VPNavBarSocialLinks a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
@@ -218,7 +233,8 @@ test.describe('Errors and external links', () => {
   test('TC-LNK-004 External links open in a new tab', async ({ page }) => {
     for (const path of ['/', '/streams/022', '/speakers/serhii-lytvyn']) {
       await page.goto(path);
-      const external = page.locator('.VPContent a[href^="http"]:not([href*="itfriday.community"])');
+      // The video cover on a stream page is a link only as a fallback: a click plays the video in place (TC-STR-008).
+      const external = page.locator('.VPContent a[href^="http"]:not([href*="//itfriday.community"]):not(.facade)');
       expect(await external.count(), path).toBeGreaterThan(0);
       for (const link of await external.all()) {
         await expect.soft(link, `${path}: ${await link.getAttribute('href')}`).toHaveAttribute('target', '_blank');

@@ -31,7 +31,7 @@ One file per test case: `TC-<MODULE>-<NNN>.md`. Start from the [test case templa
 
 ## Index
 
-49 test cases · priority: 15 High, 28 Medium, 6 Low · automation: 48 automated (1 partly), 1 manual-only (TC-LNK-005: LinkedIn blocks automated requests)
+52 test cases · priority: 16 High, 29 Medium, 7 Low · automation: 51 automated (1 partly), 1 manual-only (TC-LNK-005: LinkedIn blocks automated requests)
 
 Smoke is covered by the [smoke checklist](../checklists/smoke.md), not by test cases.
 
@@ -42,6 +42,7 @@ Smoke is covered by the [smoke checklist](../checklists/smoke.md), not by test c
 | [TC-NAV-003](TC-NAV-003.md) | Logo returns to the home page of the current language | REQ-005 | Medium | automated |
 | [TC-NAV-004](TC-NAV-004.md) | Theme toggle switches between light and dark | REQ-009 | Low | automated |
 | [TC-NAV-005](TC-NAV-005.md) | Theme choice persists after reload and navigation | REQ-009 | Low | automated |
+| [TC-NAV-006](TC-NAV-006.md) | Every footer link opens its page | REQ-002 | High | automated |
 | [TC-I18N-001](TC-I18N-001.md) | Language switch UA → EN keeps the user on the same home page | REQ-003 | High | automated |
 | [TC-I18N-002](TC-I18N-002.md) | Language switch UA → EN keeps the user on the same streams list | REQ-003 | High | automated |
 | [TC-I18N-003](TC-I18N-003.md) | Language switch UA → EN keeps the user on the same stream page | REQ-003 | High | automated |
@@ -49,7 +50,8 @@ Smoke is covered by the [smoke checklist](../checklists/smoke.md), not by test c
 | [TC-I18N-005](TC-I18N-005.md) | Every UA page has an EN counterpart and vice versa | REQ-004 | Medium | automated |
 | [TC-I18N-006](TC-I18N-006.md) | Interface texts on EN pages are in English | REQ-004 | Medium | automated (partly) |
 | [TC-I18N-007](TC-I18N-007.md) | Language switcher points to the counterpart on every page | REQ-003 | High | automated |
-| [TC-WIKI-001](TC-WIKI-001.md) | Wiki sidebar lists all 4 documents in order | REQ-006 | Medium | automated |
+| [TC-I18N-008](TC-I18N-008.md) | Menu button labels on UA pages are in Ukrainian | REQ-004 | Low | automated |
+| [TC-WIKI-001](TC-WIKI-001.md) | Wiki sidebar lists all documents in order | REQ-006 | Medium | automated |
 | [TC-WIKI-002](TC-WIKI-002.md) | Wiki sidebar links open the right document and highlight it | REQ-006 | Medium | automated |
 | [TC-WIKI-003](TC-WIKI-003.md) | Wiki sidebar is reachable on mobile | REQ-006, REQ-010 | Medium | automated |
 | [TC-STR-001](TC-STR-001.md) | Streams list links to every published stream page | REQ-016 | Medium | automated |
@@ -59,12 +61,13 @@ Smoke is covered by the [smoke checklist](../checklists/smoke.md), not by test c
 | [TC-STR-005](TC-STR-005.md) | Streams list matches the expected streams | REQ-016 | Medium | automated |
 | [TC-STR-006](TC-STR-006.md) | Every stream page matches the expected stream | REQ-016 | Medium | automated |
 | [TC-STR-007](TC-STR-007.md) | Schedule page shows the next announced stream | — (consistency) | High | automated |
+| [TC-STR-008](TC-STR-008.md) | Video cover plays the recording on the stream page | REQ-008 | Medium | automated |
 | [TC-SPK-001](TC-SPK-001.md) | Speakers list links to every speaker profile | REQ-016 | Medium | automated |
 | [TC-SPK-002](TC-SPK-002.md) | Speaker profile links to the speaker's streams | REQ-007 | High | automated |
 | [TC-SPK-003](TC-SPK-003.md) | Speakers and their profiles match the expected speakers | REQ-016 | Medium | automated |
 | [TC-PST-001](TC-PST-001.md) | Posts list links to every post | REQ-016 | Medium | automated |
 | [TC-LNK-001](TC-LNK-001.md) | Every page in the site map returns HTTP 200 | REQ-001, REQ-007 | High | automated |
-| [TC-LNK-002](TC-LNK-002.md) | Home page hero buttons point to the community channels | REQ-008 | Medium | automated |
+| [TC-LNK-002](TC-LNK-002.md) | Home page links point to the community channels | REQ-008 | Medium | automated |
 | [TC-LNK-003](TC-LNK-003.md) | Header social icons point to the community channels | REQ-008 | Medium | automated |
 | [TC-LNK-004](TC-LNK-004.md) | External links open in a new tab | REQ-008 | Medium | automated |
 | [TC-LNK-005](TC-LNK-005.md) | External links on the newest stream page resolve | REQ-008 | Medium | manual-only |

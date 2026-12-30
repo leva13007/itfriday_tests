@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures';
+import { channels, headerItems, urlFor } from './support/site-nav';
 
 /**
  * Smoke checklist (docs/checklists/smoke.md), automated.
@@ -7,42 +8,33 @@ import { test, expect } from './fixtures';
  */
 
 test.describe('Smoke @smoke', () => {
-  test('S-01 Home page (UA) loads', async ({ page }) => {
-    const response = await page.goto('/');
+  test('S-01 Home page (UA) loads', async ({ homePage }) => {
+    const response = await homePage.goto();
     expect(response?.status()).toBe(200);
-    await expect(page.locator('.VPHero .name')).toHaveText("ІТ П'ятниця");
-    await expect(page.locator('.VPHero .tagline')).toContainText('19:00 London');
+    await expect(homePage.heading).toContainText('Живий стрім про IT');
+    await expect(homePage.nextStream).toBeVisible();
   });
 
-  test('S-02 Home page (EN) loads', async ({ page }) => {
-    const response = await page.goto('/en/');
+  test('S-02 Home page (EN) loads', async ({ homePage }) => {
+    const response = await homePage.goto('en');
     expect(response?.status()).toBe(200);
-    await expect(page.locator('.VPHero .name')).toHaveText('IT Friday');
+    await expect(homePage.heading).toContainText('A live IT stream');
+    await expect(homePage.nextStream).toBeVisible();
   });
 
-  test('S-03 Header shows logo, 8 nav items, language switcher and theme toggle', async ({ page, header }) => {
+  test('S-03 Header shows logo, nav items, language switcher and theme toggle', async ({ page, header }) => {
     await page.goto('/');
     await expect(header.logo).toBeVisible();
-    await expect(header.nav.getByRole('link')).toHaveCount(8);
+    await expect(header.nav.getByRole('link')).toHaveText(headerItems.map((item) => item.ua));
     await expect(header.languageButton).toBeVisible();
     await expect(header.themeToggle).toBeVisible();
   });
 
   test('S-04 Every header nav item opens its page', async ({ page, header }) => {
-    const items = [
-      { name: 'Про нас', url: /\/about(\.html)?$/ },
-      { name: 'Стріми', url: /\/streams\/$/ },
-      { name: 'Спікери', url: /\/speakers(\.html)?$/ },
-      { name: 'Стати спікером', url: /\/speak(\.html)?$/ },
-      { name: 'Публікації', url: /\/posts\/$/ },
-      { name: 'Вікі', url: /\/wiki\/mission(\.html)?$/ },
-      { name: 'Розклад', url: /\/schedule(\.html)?$/ },
-      { name: 'Issues', url: /\/issues(\.html)?$/ },
-    ];
     await page.goto('/');
-    for (const item of items) {
-      await header.navLink(item.name).click();
-      await expect(page).toHaveURL(item.url);
+    for (const item of headerItems) {
+      await header.navLink(item.ua).click();
+      await expect(page).toHaveURL(urlFor(item.path));
       await expect(page.locator('.vp-doc h1')).toBeVisible();
     }
   });
@@ -66,7 +58,7 @@ test.describe('Smoke @smoke', () => {
     await expect(streamPage.heading).toContainText('#');
     await expect(streamPage.content).toContainText('Дата:');
     await expect(streamPage.cover).toBeVisible();
-    // toBeVisible() waits for the <img> element, not for the ~2 MB file behind it,
+    // toBeVisible() waits for the <img> element, not for the file behind it,
     // so poll until the browser has actually decoded the image.
     await expect.poll(() => streamPage.isCoverLoaded(), { timeout: 15_000 }).toBe(true);
     await expect(streamPage.youtubeLinks.first()).toBeVisible();
@@ -80,9 +72,9 @@ test.describe('Smoke @smoke', () => {
     await expect(speakerPage.heading).toBeVisible();
   });
 
-  test('S-09 Wiki page has a sidebar with 4 documents', async ({ page }) => {
+  test('S-09 Wiki page has a sidebar with 5 documents', async ({ page }) => {
     await page.goto('/wiki/mission');
-    await expect(page.locator('.VPSidebar').getByRole('link')).toHaveCount(4);
+    await expect(page.locator('.VPSidebar').getByRole('link')).toHaveCount(5);
   });
 
   test('S-10 Logo returns to the home page', async ({ page, header }) => {
@@ -105,7 +97,7 @@ test.describe('Smoke @smoke', () => {
     await page.goto('/');
     await mobileMenu.open();
     await expect(mobileMenu.screen).toBeVisible();
-    await expect(mobileMenu.links).toHaveCount(8);
+    await expect(mobileMenu.links).toHaveText(headerItems.map((item) => item.ua));
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(scrollWidth).toBeLessThanOrEqual(page.viewportSize()!.width);
   });
@@ -130,12 +122,11 @@ test.describe('Smoke @smoke', () => {
     expect(errors).toEqual([]);
   });
 
-  test('S-15 Hero buttons point to the community channels', async ({ page }) => {
-    await page.goto('/');
-    const hero = page.locator('.VPHero');
-    await expect(hero.getByRole('link', { name: 'YouTube Live →' })).toHaveAttribute('href', 'https://youtube.com/@zloyleva');
-    await expect(hero.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/company/it-friday/');
-    await expect(hero.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', 'https://t.me/+QRJNFfHaLxMwYzcy');
-    await expect(hero.getByRole('link', { name: 'Discord' })).toHaveAttribute('href', 'https://discord.gg/ZpWpDQq2EP');
+  test('S-15 Home page links point to the community channels', async ({ homePage }) => {
+    await homePage.goto();
+    await expect(homePage.joinTelegram).toHaveAttribute('href', channels.Telegram);
+    for (const [name, href] of Object.entries(channels)) {
+      await expect(homePage.channel(name)).toHaveAttribute('href', href);
+    }
   });
 });

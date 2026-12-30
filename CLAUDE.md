@@ -32,15 +32,15 @@ npm run lighthouse:full -- --runs 1 --limit 5                # quick try of the 
 
 ## Constraints
 
-- **The only environment is production.** Every test is read-only and runs against the live site. Keep the load low: `workers: 2` and the 100 ms delay in the crawler are deliberate. Don't add load or stress loops.
-- **Umami analytics must stay blocked in every automated run**, or test runs show up as visitor spikes. It's blocked in the `context` fixture (`tests/fixtures.ts`), both `lighthouserc*.json` files and `scripts/lighthouse-full.mjs`. Any new script that opens the site in a browser needs the same block.
+- **The only environment is production.** Every test is read-only and runs against the live site. Keep the load low: `workers: 2` and the 100 ms delay in the crawler are deliberate. Don't add load or stress loops. GitHub Pages answers 429 when a run makes too many requests, so don't start several full runs in a row.
+- **Umami analytics must stay blocked in every automated run**, or test runs show up as visitor spikes. Playwright sets Umami's opt-out flag in the `context` fixture (`tests/fixtures.ts`); Lighthouse blocks the script in both `lighthouserc*.json` files and `scripts/lighthouse-full.mjs`. Don't use `page.route()`/`context.route()` in the suite for this: routing disables the browser cache and multiplies the requests. Any new script that opens the site in a browser needs the same block.
 - The site source is a separate public repo, https://github.com/leva13007/itfriday.community. Read it to understand pages and config, but never change it from here.
 - `retries: 1` covers occasional hosting hiccups. A test that fails twice is a real failure.
 
 ## Test architecture
 
 - **Projects** (`playwright.config.ts`): `desktop-chrome` (1440×900) runs everything except `@mobile`. `mobile-chrome` (Pixel 7) and `mobile-safari` (iPhone 13 / WebKit) run **only** `@mobile`. Tags in the test title (`@smoke`, `@mobile`, `@visual`) select which projects run a test.
-- **Always import `test`/`expect` from `./fixtures`, not from `@playwright/test`.** The fixture wraps `page.goto`/`page.reload` so they wait for Vue hydration (`#app.__vue_app__`). Without that wait, clicks made before hydration get lost and tests flake. The fixture also provides the page objects (`header`, `mobileMenu`, `streamsList`, `streamPage`, `speakerPage`, `notFound`, `schedulePage`, `wikiPage`) from `tests/pages/`. Locators belong in page objects; assertions stay in the specs.
+- **Always import `test`/`expect` from `./fixtures`, not from `@playwright/test`.** The fixture wraps `page.goto`/`page.reload` so they wait for Vue hydration (`#app.__vue_app__`). Without that wait, clicks made before hydration get lost and tests flake. The fixture also provides the page objects (`header`, `footer`, `homePage`, `mobileMenu`, `streamsList`, `streamPage`, `speakerPage`, `notFound`, `schedulePage`, `wikiPage`) from `tests/pages/`. Locators belong in page objects; assertions stay in the specs.
 - **Prefer role-based locators** (`getByRole`). Use a CSS class only when there's no accessible handle, and say why in a comment.
 - **Two scales of checks:**
   - *Every page*: `tests/support/site-map.ts` crawls the live site from `/` and `/en/` and caches the result per worker, so new stream pages are picked up automatically. Use it for cheap checks (links, SEO, UA/EN parity via `counterpart()`, page weight). Slide decks and assets are excluded on purpose.
@@ -52,7 +52,7 @@ npm run lighthouse:full -- --runs 1 --limit 5                # quick try of the 
 
 - Every test title starts with its checklist or TC ID (`S-07 …`, `TC-NAV-003 …`). When you automate a TC, set its `Automation` field in `docs/test-cases/TC-*.md` to `automated (link to spec)` and update `docs/traceability-matrix.md`.
 - A known open bug is marked with `test.fail()` plus an `issue` annotation with the BUG ID. The run stays green while the bug is open and turns red once the bug is fixed, which is the signal to remove both and update the defect.
-- In page objects, locators that work around a site bug name that bug (e.g. the logo is located by its class because of BUG-003).
+- In page objects, locators that work around a site bug name that bug (e.g. the hamburger button's English label, BUG-009).
 - Docs rules (`docs/README.md`):
   - One folder per cycle, `docs/cycles/YYYY-MM-cycle-N/`. **A closed cycle is frozen**, so new findings go into the next cycle.
   - Defects live in `docs/defects/` across cycles, and cycles link to them.

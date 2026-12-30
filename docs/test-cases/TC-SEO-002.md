@@ -39,3 +39,4 @@ A site-wide description repeated on every page fails this case.
 | Date | Browser / device | Result | Bug | Tester |
 |---|---|---|---|---|
 | 2026-10-07 | curl | Fail · 1 description for all 41 pages per language | BUG-001 | automation (supervised) |
+| 2026-12-29 | Playwright 1.63 | Pass | BUG-001 fixed | automated |

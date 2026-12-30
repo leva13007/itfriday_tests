@@ -26,17 +26,44 @@ for (const type of pageTypes) {
   });
 }
 
-test('TC-I18N-006 Interface texts on UA pages are in Ukrainian', async ({ page, header }) => {
-  // Known bug: the UA locale has no translations for the theme's interface texts.
-  // test.fail() keeps the run green while the bug is open, and turns red as soon as
-  // the bug is fixed, as a reminder to remove this line.
-  test.info().annotations.push({ type: 'issue', description: 'BUG-002' });
-  test.fail();
-
-  await page.goto('/wiki/values');
-  const englishTexts = ['Skip to content', 'On this page', 'Previous page', 'Next page'];
-  for (const text of englishTexts) {
-    await expect(page.getByText(text, { exact: true })).toHaveCount(0);
+test('TC-I18N-006 Interface texts on UA pages are in Ukrainian', async ({ page, header, wikiPage, notFound }) => {
+  await wikiPage.goto('values');
+  // The expected Ukrainian texts are on the page…
+  await expect(header.skipLink).toHaveText('Перейти до вмісту');
+  await expect(wikiPage.outline).toContainText('На цій сторінці');
+  await expect(wikiPage.pager).toContainText('Попередня сторінка');
+  await expect(wikiPage.pager).toContainText('Наступна сторінка');
+  await expect(header.languageButton).toHaveAccessibleName('Змінити мову');
+  await expect(header.themeToggle).toHaveAttribute('title', 'Увімкнути темну тему');
+  // …and the theme's English defaults are not.
+  for (const text of ['Skip to content', 'On this page', 'Previous page', 'Next page', 'Menu', 'Appearance']) {
+    await expect(page.getByText(text, { exact: true }), text).toHaveCount(0);
   }
-  await expect(header.languageButton).toHaveCount(0);
+
+  await page.goto('/does-not-exist');
+  await expect(notFound.title).toHaveText('СТОРІНКУ НЕ ЗНАЙДЕНО');
+  await expect(notFound.homeLink).toHaveText('На головну');
 });
+
+// One test per button: in a shared test, the known bug on one button would hide a problem with the other.
+const menuButtons = [
+  { label: 'hamburger', button: 'hamburgerButton', knownLabel: 'mobile navigation' },
+  { label: 'extra menu', button: 'extraMenuButton', knownLabel: 'extra navigation' },
+] as const;
+
+for (const { label, button, knownLabel } of menuButtons) {
+  test(`TC-I18N-008 Menu button label on UA pages is in Ukrainian: ${label}`, async ({ page, header }) => {
+    await page.goto('/');
+    // The button is in the HTML at every width; CSS shows it on narrow screens only.
+    await expect(header[button]).toHaveCount(1);
+    const ariaLabel = await header[button].getAttribute('aria-label');
+
+    // Known bug: VitePress hard-codes this label in English. Everything above and the next check must
+    // still pass, so a page that doesn't load, a missing button or another wrong label turns the run red.
+    const ukrainian = /[а-яіїєґ]/i;
+    if (ariaLabel !== knownLabel) expect(ariaLabel, 'neither the label from BUG-009 nor a Ukrainian one').toMatch(ukrainian);
+    test.info().annotations.push({ type: 'issue', description: 'BUG-009' });
+    test.fail();
+    expect(ariaLabel).toMatch(ukrainian);
+  });
+}

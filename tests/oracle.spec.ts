@@ -27,12 +27,13 @@ test('TC-STR-005 Streams list matches the expected streams', async ({ streamsLis
     const rows = await streamsList.rows.evaluateAll((trs) =>
       trs.map((tr) => {
         const cells = [...tr.querySelectorAll('td')];
+        // Speakers and video are found by their links, not by column, so a new column doesn't break this.
         return {
           number: cells[0].textContent!.trim(),
           date: cells[1].textContent!.trim(),
           topic: cells[2].textContent!.replace(/\s+/g, ' ').trim(),
-          speakers: [...cells[3].querySelectorAll('a')].map((a) => a.getAttribute('href')!.match(/speakers\/([a-z-]+)/)![1]),
-          youtube: cells[4].querySelector('a')?.getAttribute('href') ?? null,
+          speakers: [...tr.querySelectorAll('a[href*="/speakers/"]')].map((a) => a.getAttribute('href')!.match(/speakers\/([a-z-]+)/)![1]),
+          youtube: tr.querySelector('a[href*="youtu"]')?.getAttribute('href') ?? null,
         };
       }),
     );
@@ -71,9 +72,6 @@ test('TC-STR-006 Every stream page matches the expected stream', async ({ page, 
 });
 
 test('TC-SPK-003 Speakers and their profiles match the expected speakers', async ({ page, speakerPage }) => {
-  test.info().annotations.push({ type: 'issue', description: 'BUG-006' });
-  test.fail();
-
   for (const { code, prefix } of languages) {
     // Both directions: the speakers page shows exactly the expected speakers.
     await page.goto(`${prefix}/speakers`);
@@ -98,11 +96,23 @@ test('TC-STR-007 Schedule page shows the next announced stream', async ({ schedu
   // Between a stream and the next announcement there is nothing to show, and
   // "will be announced in Telegram" is the right text.
   test.skip(!next, 'no stream dated today or later in test-data/streams.json');
-  test.info().annotations.push({ type: 'issue', description: 'BUG-007' });
-  test.fail();
 
   for (const { code } of languages) {
     await schedulePage.goto(code);
-    await expect.soft(schedulePage.streamLinks(next!.number).first(), `${code}: link to #${next!.number}`).toBeAttached();
+    await expect.soft(schedulePage.streamLinks(next!.number, code).first(), `${code}: link to the ${code} page of #${next!.number}`).toBeAttached();
+  }
+});
+
+test('TC-STR-007 Schedule page shows the next announced stream (fixed date)', async ({ page, schedulePage }) => {
+  // Regression check for BUG-007 that never skips: the browser and the oracle both use the day
+  // before #033, so the result doesn't depend on whether a stream is announced right now.
+  const today = '2026-12-24';
+  const next = nextStream(today);
+  expect(next?.number, 'next stream in the oracle').toBe('033');
+  await page.clock.setFixedTime(new Date(`${today}T12:00:00+02:00`));
+
+  for (const { code } of languages) {
+    await schedulePage.goto(code);
+    await expect.soft(schedulePage.streamLinks(next!.number, code).first(), `${code}: link to the ${code} page of #${next!.number}`).toBeAttached();
   }
 });

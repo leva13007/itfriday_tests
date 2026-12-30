@@ -17,7 +17,7 @@
 
 ## Test data
 
-- Links: hero "YouTube Live →" on `/`, YouTube link on `/streams/022`, LinkedIn link on `/speakers/serhii-lytvyn`
+- Links: "Where to find us" links on `/`, YouTube link in the text of `/streams/022` (the video cover is not included: a click on it plays the video in place, see [TC-STR-008](TC-STR-008.md)), LinkedIn link on `/speakers/serhii-lytvyn`
 
 ## Steps
 

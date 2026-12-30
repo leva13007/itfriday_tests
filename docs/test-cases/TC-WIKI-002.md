@@ -24,9 +24,10 @@
 | # | Action | Expected result |
 |---|---|---|
 | 1 | Open `/wiki/mission` | "Місія" is highlighted in the sidebar |
-| 2 | Click "Цінності" | `/wiki/values` opens; "Цінності" is highlighted, "Місія" is not |
-| 3 | Click "Формати стрімів" | `/wiki/formats` opens and is highlighted |
-| 4 | Click "Управління" | `/wiki/governance` opens and is highlighted |
+| 2 | Click "Огляд" | `/wiki/` opens; "Огляд" is highlighted, "Місія" is not |
+| 3 | Click "Цінності" | `/wiki/values` opens and is highlighted |
+| 4 | Click "Формати стрімів" | `/wiki/formats` opens and is highlighted |
+| 5 | Click "Управління" | `/wiki/governance` opens and is highlighted |
 
 ## Postconditions
 

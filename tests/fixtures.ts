@@ -1,5 +1,7 @@
 import { test as base } from '@playwright/test';
+import { Footer } from './pages/Footer';
 import { Header } from './pages/Header';
+import { HomePage } from './pages/HomePage';
 import { MobileMenu } from './pages/MobileMenu';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SchedulePage } from './pages/SchedulePage';
@@ -10,6 +12,8 @@ import { WikiPage } from './pages/WikiPage';
 
 type PageObjects = {
   header: Header;
+  footer: Footer;
+  homePage: HomePage;
   mobileMenu: MobileMenu;
   streamsList: StreamsListPage;
   streamPage: StreamPage;
@@ -26,14 +30,18 @@ type PageObjects = {
 export const test = base.extend<PageObjects>({
   /**
    * The site counts visits with Umami. Test runs would show up there as spikes of fake visits,
-   * so the tracker is replaced with an empty script in every page of the context, including
-   * tabs the site opens itself. An empty 200 response, not an aborted request: an abort would
-   * log a console error and fail S-14.
+   * so tracking is switched off with Umami's own opt-out flag, in every page of the context.
+   * Not with context.route(): routing turns off the browser cache, so every page load would
+   * download all scripts again, and GitHub Pages starts to answer 429 (too many requests).
    */
   context: async ({ context }, use) => {
-    await context.route(/^https:\/\/([^/]+\.)?umami\.(is|dev)\//, (route) =>
-      route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }),
-    );
+    await context.addInitScript(() => {
+      try {
+        localStorage.setItem('umami.disabled', '1');
+      } catch {
+        // Pages without storage (about:blank, sandboxed frames) don't run the tracker either.
+      }
+    });
     await use(context);
   },
   /**
@@ -48,6 +56,8 @@ export const test = base.extend<PageObjects>({
     const reload = page.reload.bind(page);
     page.goto = async (url, options) => {
       const response = await goto(url, options);
+      // Without this, a rate limit looks like a hydration timeout.
+      if (response?.status() === 429) throw new Error(`GitHub Pages rate limit (429) on ${url}: wait a few minutes and run again`);
       await waitForHydration();
       return response;
     };
@@ -59,6 +69,8 @@ export const test = base.extend<PageObjects>({
     await use(page);
   },
   header: async ({ page }, use) => use(new Header(page)),
+  footer: async ({ page }, use) => use(new Footer(page)),
+  homePage: async ({ page }, use) => use(new HomePage(page)),
   mobileMenu: async ({ page }, use) => use(new MobileMenu(page)),
   streamsList: async ({ page }, use) => use(new StreamsListPage(page)),
   streamPage: async ({ page }, use) => use(new StreamPage(page)),

@@ -39,7 +39,7 @@ The whole project rests on a chain of IDs. Learn it first:
 | `REQ-NNN` | A requirement: something the site must do | [`requirements.md`](requirements.md) | REQ-003: switching the language keeps you on the same page |
 | `TC-<MODULE>-NNN` | A test case: one check with exact steps and the expected result | [`test-cases/`](test-cases/README.md) | TC-I18N-003: switching UA → EN on a stream page opens the same stream in English |
 | Check ID (`S-07`, `L-C12`, …) | One line of a checklist: a short check with no detailed steps | [`checklists/`](checklists/README.md) | S-07 in the smoke checklist |
-| `BUG-NNN`, `SUG-NNN` | A defect, or an improvement suggestion (not a defect) | [`defects/`](defects/README.md) | BUG-007: the schedule page doesn't show the next stream |
+| `BUG-NNN`, `SUG-NNN` | A defect, or an improvement suggestion (not a defect) | [`defects/`](defects/README.md) | BUG-007: the schedule page didn't show the next stream |
 
 Every test case links to at least one requirement, and every automated test starts its title with a TC or check ID. So from any failing test you can follow the chain: test → test case → requirement → known bugs. The [traceability matrix](traceability-matrix.md) shows the whole chain in one table.
 
@@ -76,7 +76,7 @@ npm run report                               # open the HTML report of the last 
 A healthy run ends with something like `87 passed, 9 skipped`. Two things confuse everyone at first:
 
 - **Red `✘` lines in a "passed" run.** These are **expected failures**: tests for bugs that are known and still open, marked with `test.fail()`. The test fails because the bug is still there, and Playwright counts that as a pass. When someone fixes the bug, the test starts passing, Playwright reports *that* as a failure ("expected to fail, but passed"), and we know it's time to close the bug. More in [§6](#6-everyday-tasks).
-- **Skipped tests.** Some tests only make sense in one setup. For example, `@mobile` tests are skipped in the desktop project, and TC-STR-007 is skipped when no upcoming stream is announced.
+- **Skipped tests.** Some tests only make sense in one setup. For example, `@mobile` tests are skipped in the desktop project, and the today's-date test of TC-STR-007 is skipped when no upcoming stream is announced (its fixed-date test always runs).
 
 A **real failure** is shown as `failed` in the summary line. Then open the report (`npm run report`): each failed test has the error, a screenshot and a trace (a step-by-step recording you can replay).
 
@@ -103,6 +103,7 @@ tests/
   pages/               page objects: one class per page type (StreamPage, Header, …)
   support/
     site-map.ts        the crawler: finds every page of the site
+    site-nav.ts        menu and footer items, channel links
     test-data.ts       loads the expected content from test-data/
     representative-pages.ts   one page of each type, for the slow, deep checks
 test-data/             the content oracle: streams.json, speakers.json
@@ -126,7 +127,7 @@ Four ideas explain almost everything in `tests/`:
 3. **Find elements the way users do.** Prefer `getByRole('link', { name: 'Стріми' })` over CSS classes, because roles and names are what people and screen readers see. Use a CSS selector only when there is no accessible handle, with a comment explaining why.
 4. **Three ways to choose pages.** Cheap checks run on **every page** (the crawler finds them). Slow checks (accessibility scans, screenshots) run on **representative pages**, one of each type. Content checks compare the site with the **oracle** in `test-data/`.
 
-→ Deeper: the test code conventions in [`CLAUDE.md`](../CLAUDE.md#test-code-conventions) (they apply to people too).
+→ Deeper: the test code conventions in [`CLAUDE.md`](../CLAUDE.md#test-architecture) (they apply to people too).
 
 ## 5. Rules you must not break
 
@@ -151,7 +152,7 @@ Four ideas explain almost everything in `tests/`:
 4. **Write it up** using the [bug report template](../.github/ISSUE_TEMPLATE/bug_report.md): steps, expected vs. actual result, severity and priority, evidence. Add it to the register and file it as a GitHub Issue with the same template.
 5. **Link it**: in the test case that found it, and in the [traceability matrix](traceability-matrix.md).
 
-**Severity vs. priority** is a classic interview question, and we use both. *Severity* is how badly the bug hurts users. *Priority* is how soon it must be fixed. They differ: BUG-007 is Minor (a wrong sentence on one page) but High priority (people read that page in the days right before a stream). Definitions are in [strategy §7](test-strategy.md#7-defect-management).
+**Severity vs. priority** is a classic interview question, and we use both. *Severity* is how badly the bug hurts users. *Priority* is how soon it must be fixed. They differ: BUG-007 was Minor (a wrong sentence on one page) but High priority (people read that page in the days right before a stream). Definitions are in [strategy §7](test-strategy.md#7-defect-management).
 
 ### You want to add a test case
 
@@ -167,9 +168,10 @@ Four ideas explain almost everything in `tests/`:
 3. Put new locators into a page object in `tests/pages/`, and keep the assertions in the test.
 4. If the test covers a bug that is still open, mark it as an expected failure:
    ```ts
-   test.info().annotations.push({ type: 'issue', description: 'BUG-007' });
+   test.info().annotations.push({ type: 'issue', description: 'BUG-009' });
    test.fail();
    ```
+   Put it **after** the steps that must work anyway (the page opens, the element exists). `test.fail()` accepts any failure that follows it, so at the top of a test it also hides a page that didn't load.
 5. Run it and check that it **fails for the right reason**. A test that fails on a typo in a locator looks the same as a test that fails on the bug. Read the error message, and try the locator on a page where the element does exist.
 6. In the TC file, set `Automation` to `automated` with a link to the spec.
 
@@ -177,7 +179,7 @@ Four ideas explain almost everything in `tests/`:
 
 The run reports a test as "expected to fail, but passed". Then:
 1. Check the site by hand: is it really fixed?
-2. Remove `test.fail()` and the `issue` annotation from the test (and any exclusion added for the bug, e.g. in `tests/a11y.spec.ts`).
+2. Remove `test.fail()` and the `issue` annotation from the test (and any exclusion added for the bug).
 3. Record the retest in the bug and in the TC's execution history, then close the bug.
 
 ### A new stream was published

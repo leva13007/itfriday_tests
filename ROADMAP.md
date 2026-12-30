@@ -47,8 +47,8 @@ Goal: prove the docs work on the real site and find real bugs.
 - [x] Run the links, SEO and a11y checklists *(2026-10-07, [runs](docs/cycles/2026-10-cycle-1/runs/))*
 - [ ] ⏸ Run the cross-browser / mobile checklist *(on hold, see below)*
 - [ ] At least 3 exploratory sessions (from the charter ideas) *(2 of 3 done 2026-10-07; session 3 needs a real iPhone, on hold)*
-- [ ] File every bug as a GitHub Issue using the template; link it in the TC and the matrix *(7 bugs + 5 suggestions from cycle 1, plus BUG-008 found ad hoc, written in [`docs/defects/`](docs/defects/README.md); the repo is public on GitHub with Issues enabled, so nothing blocks filing them)*
-- [ ] Retest fixed bugs (the site owner fixes them in the site repo)
+- [x] File every bug as a GitHub Issue using the template; link it in the TC and the matrix *(filed in the [site repo](https://github.com/leva13007/itfriday.community/issues), linked in the [register](docs/defects/README.md))*
+- [x] Retest fixed bugs (the site owner fixes them in the site repo) *(2026-12-29: BUG-001…008 closed)*
 - [x] Write the first test summary report *([cycle 1](docs/cycles/2026-10-cycle-1/README.md): closed with deviations, signed off 2026-10-07)*
 
 **Done when:** the cycle 1 report is written and exit criteria are evaluated.
@@ -86,7 +86,7 @@ Goal: first green Playwright run.
 - [x] Broken link checker (internal + external, crawled from the site map) *([`tests/site-map.spec.ts`](tests/site-map.spec.ts): every page, anchor, image and file; invites in `content.spec.ts`. LinkedIn stays manual: TC-LNK-005)*
 - [x] Visual regression with `toHaveScreenshot` (desktop + mobile, key pages) *([`tests/visual.spec.ts`](tests/visual.spec.ts): 9 pages × desktop Chrome + iPhone/WebKit; unblocks TC-VIS-001. Baselines are macOS-specific, CI needs its own)*
 - [x] SEO checks (title, description, `lang`, OG tags) *(TC-SEO-001…004 on every page)*
-- [x] Accessibility with `@axe-core/playwright` *([`tests/a11y.spec.ts`](tests/a11y.spec.ts): axe on representative pages in both themes, skip link, keyboard (unblocks TC-A11Y-003), image alternatives; TC-A11Y-005 checks the contrast excluded for BUG-004, as an expected failure)*
+- [x] Accessibility with `@axe-core/playwright` *([`tests/a11y.spec.ts`](tests/a11y.spec.ts): axe on representative pages in both themes, skip link, keyboard (unblocks TC-A11Y-003), image alternatives; TC-A11Y-005 is the contrast regression check for BUG-004)*
 - [x] Performance in automation: Lighthouse CI (`@lhci/cli`) over the key pages, median of 3 runs, compared against a saved baseline (`lighthouse/baseline-*.json`). Budgets once REQ-015 gets a threshold. In phase 5 the same job runs in GitHub Actions
 - [x] Data-driven tests over all stream/speaker pages *(site map crawl; TC-I18N-005, TC-I18N-007, TC-STR-004 from the exploratory follow-ups)*
 

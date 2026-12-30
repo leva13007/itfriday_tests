@@ -10,6 +10,7 @@ export class MobileMenu {
   readonly appearance: Locator;
 
   constructor(page: Page) {
+    // The label is English on UA pages too (BUG-009).
     this.hamburger = page.getByRole('button', { name: 'mobile navigation' });
     this.screen = page.locator('.VPNavScreen');
     this.links = this.screen.locator('.VPNavScreenMenuLink');
